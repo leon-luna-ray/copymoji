@@ -16,7 +16,7 @@ Find any emoji and copy it to your clipboard with one click.
 - **Every emoji:** 1,923 of them, up to Emoji 18, in nine color-coded categories. Any that your device can't draw yet are hidden.
 - **Search:** filters as you type, by name, keyword or shortcode, so "lol" finds 😂. Press `/` to jump to the search box.
 - **Names:** hover over an emoji, or move to it with the keyboard, to see its name, Unicode code points, shortcode and emoji version.
-- **Copy:** click, tap or press Enter. The emoji you copied appears next to the title for 15 seconds.
+- **Copy:** click, tap or press Enter. The emoji you copied appears next to the title until you copy another or refresh the page.
 - **Collapsible categories:** one is open at a time. Click a heading to open or close it.
 - **Skin tones:** pick one for the whole list.
 - **Keyboard:** Tab moves between categories, and the arrow keys move around inside one.

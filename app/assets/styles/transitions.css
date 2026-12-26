@@ -2,17 +2,9 @@
     animation: pop 0.25s ease-out;
 }
 
-.copied-leave-active {
-    transition: opacity 0.6s ease;
-}
-
 /* Copying again swaps the emoji right away */
-.copied-leave-active:not(:only-child) {
+.copied-leave-active {
     display: none;
-}
-
-.copied-leave-to {
-    opacity: 0;
 }
 
 @keyframes pop {
