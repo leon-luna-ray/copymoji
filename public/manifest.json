@@ -1,0 +1,20 @@
+{
+  "short_name": "CopyMoji",
+  "name": "CopyMoji",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#fbfaf5",
+  "background_color": "#fbfaf5",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

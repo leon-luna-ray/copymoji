@@ -1,0 +1,142 @@
+.emoji {
+    @apply font-emoji leading-none;
+}
+
+.skip-link {
+    @apply fixed z-30 left-[1rem] top-[1rem] bg-ink text-page px-[1rem] py-[0.75rem] rounded-xl not-focus:sr-only;
+}
+
+/* Phones: title, search and categories stick to the top, and the dock sits at the bottom.
+   From lg, everything but the search moves into a sidebar. */
+.site-header {
+    @apply sticky top-0 z-10 bg-page flex flex-col gap-y-[0.75rem] pt-[1rem];
+    @apply lg:fixed lg:inset-y-0 lg:left-0 lg:w-[20.5rem] lg:overflow-y-auto lg:px-[1.75rem] lg:py-[1.5rem] lg:gap-y-[1rem];
+
+    > :first-child {
+        @apply px-[1rem] lg:px-0;
+    }
+}
+
+.site-main {
+    @apply flex flex-col gap-y-[0.5rem] px-[0.5rem] outline-none lg:ml-[20.5rem] lg:pl-0 lg:pr-[1.75rem] lg:pt-[5.75rem];
+}
+
+.site-footer {
+    @apply flex flex-wrap justify-between gap-x-[2rem] gap-y-[0.25rem] px-[1rem] pt-[1.5rem] pb-[9.5rem] text-[0.9375rem];
+    @apply lg:ml-[20.5rem] lg:px-[2rem] lg:py-[2rem];
+}
+
+.search-bar {
+    @apply flex items-center gap-x-[1.25rem] px-[1rem] bg-page;
+    @apply lg:fixed lg:z-10 lg:top-0 lg:right-0 lg:left-[20.5rem] lg:h-[5.75rem] lg:pl-0 lg:pr-[11.25rem];
+}
+
+.search-field {
+    @apply flex flex-1 min-w-0 items-center gap-x-[0.75rem] bg-field rounded-xl px-[1rem] has-[input:focus-visible]:outline-3 has-[input:focus-visible]:outline-ink;
+
+    input {
+        @apply flex-1 min-w-0 h-[3rem] lg:h-[3.5rem] text-[1.0625rem] outline-none placeholder:text-muted placeholder:opacity-100;
+    }
+}
+
+.category-nav {
+    @apply flex gap-[0.375rem] overflow-x-auto px-[1rem] py-[0.375rem] mb-[0.375rem];
+    @apply lg:flex-col lg:overflow-visible lg:p-0 lg:mb-0;
+    scrollbar-width: none;
+}
+
+.category-link {
+    @apply flex flex-none items-center px-[1rem] h-[2.75rem] lg:h-[2.25rem] rounded-xl font-semibold;
+    background: var(--band);
+
+    &:hover {
+        @apply underline underline-offset-4;
+    }
+}
+
+.copy-dock {
+    @apply fixed inset-x-0 bottom-0 flex flex-col gap-y-[0.5rem] px-[1rem] pt-[0.75rem] pb-[max(1rem,env(safe-area-inset-bottom))] bg-page border-t-4 border-ink;
+    @apply lg:static lg:p-0 lg:border-0;
+}
+
+.theme-picker {
+    @apply inline-flex flex-none bg-field rounded-xl;
+    @apply lg:fixed lg:z-20 lg:top-[1.5rem] lg:right-[1.75rem];
+}
+
+.theme-btn {
+    @apply flex items-center justify-center size-[2.5rem] lg:size-[2.75rem] rounded-xl text-muted hover:text-ink;
+
+    &[aria-pressed='true'] {
+        @apply bg-ink text-page;
+    }
+}
+
+.tone-btn {
+    @apply size-[2.75rem] text-[1.375rem] rounded-xl;
+
+    &[aria-pressed='true'] {
+        box-shadow: inset 0 0 0 3px #10252b;
+    }
+}
+
+.emoji-section {
+    @apply rounded-2xl px-[0.5rem] py-[0.625rem] lg:px-[1.5rem] lg:py-[1rem];
+    background: var(--band);
+}
+
+.emoji-facts {
+    @apply grid grid-cols-[auto_minmax(0,1fr)] gap-x-[0.5rem] gap-y-[0.125rem] text-[0.875rem] leading-[1.35];
+
+    dt {
+        @apply text-muted;
+    }
+}
+
+.section-toggle {
+    @apply flex w-full items-center justify-between min-h-[2.75rem] rounded-lg text-left;
+}
+
+.section-chevron {
+    @apply flex-none transition-transform duration-300 ease-in-out motion-reduce:transition-none;
+
+    [aria-expanded='false'] > & {
+        @apply -rotate-90;
+    }
+}
+
+.section-body {
+    @apply grid grid-rows-[1fr];
+
+    &.is-animated {
+        @apply transition-[grid-template-rows,visibility] duration-300 ease-in-out motion-reduce:transition-none;
+    }
+
+    &.is-closed {
+        @apply grid-rows-[0fr] invisible;
+    }
+}
+
+.emoji-grid {
+    @apply grid min-h-0 overflow-hidden gap-[0.25rem] grid-cols-[repeat(auto-fill,minmax(3.5rem,1fr))] lg:grid-cols-[repeat(auto-fill,minmax(5.25rem,1fr))];
+}
+
+.emoji-btn {
+    @apply h-[3.625rem] text-[2.25rem] lg:h-[5rem] lg:text-[3rem] rounded-xl overflow-hidden whitespace-nowrap;
+    @apply hover:bg-hover focus-visible:bg-hover active:bg-hover focus-visible:-outline-offset-3;
+}
+
+.tooltip {
+    @apply fixed z-20 max-w-[calc(100vw-1rem)] bg-ink text-page text-[0.875rem] leading-[1.2] px-[0.75rem] py-[0.5rem] rounded-lg pointer-events-none;
+}
+
+@media (height < 34rem) and (width < 64rem) {
+    .site-header,
+    .copy-dock {
+        position: static;
+    }
+
+    .site-footer {
+        padding-bottom: 1.5rem;
+    }
+}
