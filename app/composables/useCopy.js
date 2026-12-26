@@ -1,4 +1,4 @@
-const SHOW_FOR = 15000;
+const SHOW_ERROR_FOR = 15000;
 let timer;
 
 export const useCopy = () => {
@@ -14,16 +14,16 @@ export const useCopy = () => {
       copied.value = { char, name, id: Date.now() };
     } catch {
       failed.value = true;
-      copied.value = null;
     }
     announcement.value = '';
     await nextTick();
     announcement.value = failed.value ? `Couldn't copy ${name}` : `${name} copied`;
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      copied.value = null;
-      failed.value = false;
-    }, SHOW_FOR);
+    if (failed.value) {
+      timer = setTimeout(() => {
+        failed.value = false;
+      }, SHOW_ERROR_FOR);
+    }
     return !failed.value;
   };
 
