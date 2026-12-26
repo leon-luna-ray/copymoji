@@ -1,0 +1,43 @@
+:root {
+    color-scheme: light dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 11rem;
+}
+
+body {
+    @apply bg-page text-ink;
+}
+
+button {
+    @apply cursor-pointer;
+}
+
+:focus-visible {
+    @apply outline-3 outline-offset-2 outline-ink;
+}
+
+input[type='search']::-webkit-search-cancel-button {
+    display: none;
+}
+
+[data-category='smileys'] { --band: var(--color-smileys); }
+[data-category='people'] { --band: var(--color-people); }
+[data-category='animals'] { --band: var(--color-animals); }
+[data-category='food'] { --band: var(--color-food); }
+[data-category='travel'] { --band: var(--color-travel); }
+[data-category='activities'] { --band: var(--color-activities); }
+[data-category='objects'] { --band: var(--color-objects); }
+[data-category='symbols'] { --band: var(--color-symbols); }
+[data-category='flags'] { --band: var(--color-flags); }
+
+@media (width >= 64rem) {
+    :root {
+        scroll-padding-top: 5.75rem;
+    }
+}
+
+@media (height < 34rem) and (width < 64rem) {
+    :root {
+        scroll-padding-top: 0;
+    }
+}

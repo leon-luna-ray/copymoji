@@ -1,0 +1,37 @@
+.copied-enter-active {
+    animation: pop 0.25s ease-out;
+}
+
+.copied-leave-active {
+    transition: opacity 0.6s ease;
+}
+
+/* Copying again swaps the emoji right away */
+.copied-enter-active + .copied-leave-active,
+.copied-leave-active:has(+ .copied-enter-active) {
+    display: none;
+}
+
+.copied-leave-to {
+    opacity: 0;
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        scale: 0.4;
+    }
+    70% {
+        scale: 1.15;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        scroll-behavior: auto;
+    }
+
+    .copied-enter-active {
+        animation: none;
+    }
+}

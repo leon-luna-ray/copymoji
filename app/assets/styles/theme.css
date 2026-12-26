@@ -1,0 +1,21 @@
+@theme {
+    --font-young: 'Young Serif', serif;
+    --font-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+
+    --color-page: light-dark(#ffffff, #10191c);
+    --color-ink: light-dark(#10252b, #f5f8f8);
+    --color-muted: light-dark(#4f6267, #adbcbf);
+    --color-field: light-dark(#edf2f2, #1e2b2f);
+    --color-tones: light-dark(#ffffff, #c5d6d8);
+    --color-hover: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.22));
+
+    --color-smileys: light-dark(#ffd84d, #5e4a00);
+    --color-people: light-dark(#ffab85, #74351d);
+    --color-animals: light-dark(#8dd6a5, #1d5136);
+    --color-food: light-dark(#ff9c9c, #6f2433);
+    --color-travel: light-dark(#82cbea, #17506a);
+    --color-activities: light-dark(#cbe36a, #45520f);
+    --color-objects: light-dark(#cdd9db, #38494e);
+    --color-symbols: light-dark(#ffb9cb, #7a2a45);
+    --color-flags: light-dark(#7ad6cd, #0f5550);
+}
