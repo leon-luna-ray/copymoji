@@ -1,4 +1,4 @@
-const SHOW_FOR = 5000;
+const SHOW_FOR = 15000;
 let timer;
 
 export const useCopy = () => {

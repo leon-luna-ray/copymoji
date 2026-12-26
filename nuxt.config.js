@@ -16,8 +16,8 @@ export default defineNuxtConfig({
       title,
       meta: [
         { name: 'description', content: description },
-        { name: 'theme-color', content: '#ffffff', media: '(prefers-color-scheme: light)' },
-        { name: 'theme-color', content: '#10191c', media: '(prefers-color-scheme: dark)' },
+        { name: 'theme-color', content: '#fbfaf5', media: '(prefers-color-scheme: light)' },
+        { name: 'theme-color', content: '#181716', media: '(prefers-color-scheme: dark)' },
         { name: 'apple-mobile-web-app-title', content: 'CopyMoji' },
         { property: 'og:type', content: 'website' },
         { property: 'og:site_name', content: 'CopyMoji' },
@@ -29,6 +29,12 @@ export default defineNuxtConfig({
         { property: 'og:image:height', content: '630' },
         { property: 'og:image:alt', content: 'CopyMoji: find and copy any emoji' },
         { name: 'twitter:card', content: 'summary_large_image' },
+      ],
+      script: [
+        {
+          innerHTML:
+            "try{const t=localStorage.getItem('copymoji-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}",
+        },
       ],
       link: [
         { rel: 'canonical', href: url },

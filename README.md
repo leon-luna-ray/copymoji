@@ -14,14 +14,15 @@ Find any emoji and copy it to your clipboard with one click.
 ## Features
 
 - **Every emoji:** 1,923 of them, up to Emoji 18, in nine color-coded categories. Any that your device can't draw yet are hidden.
-- **Search:** filters as you type, by name or keyword, so "lol" finds 😂. Press `/` to jump to the search box.
-- **Names:** hover over an emoji, or move to it with the keyboard, to see what it's called.
-- **Copy:** click, tap or press Enter. The emoji you copied appears next to the title for 5 seconds.
+- **Search:** filters as you type, by name, keyword or shortcode, so "lol" finds 😂. Press `/` to jump to the search box.
+- **Names:** hover over an emoji, or move to it with the keyboard, to see its name, Unicode code points, shortcode and emoji version.
+- **Copy:** click, tap or press Enter. The emoji you copied appears next to the title for 15 seconds.
+- **Collapsible categories:** one is open at a time. Click a heading to open or close it.
 - **Skin tones:** pick one for the whole list.
 - **Keyboard:** Tab moves between categories, and the arrow keys move around inside one.
-- **Light and dark:** follows your device's setting.
+- **Light and dark:** follows your device's setting, or pick one yourself.
 
-Your skin tone is saved in your browser's local storage.
+Your theme, skin tone and open category are saved in your browser's local storage.
 
 ## Setup
 
@@ -44,6 +45,7 @@ The emoji list comes from [Emojibase](https://emojibase.dev/). To add new emojis
 - Nuxt and Vue.js
 - Vite
 - Tailwind CSS
+- Lenis
 - Emojibase
 - Cloudflare Pages
 - GitHub Actions

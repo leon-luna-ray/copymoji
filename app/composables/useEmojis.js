@@ -12,7 +12,7 @@ const words = (text) =>
     .filter(Boolean);
 
 const index = new Map(
-  categories.flatMap(({ emojis }) => emojis.map((emoji) => [emoji, words(`${emoji.name} ${emoji.tags.join(' ')}`)])),
+  categories.flatMap(({ emojis }) => emojis.map((emoji) => [emoji, words(`${emoji.name} ${emoji.tags.join(' ')} ${emoji.codes.join(' ')}`)])),
 );
 
 const createSupportCheck = () => {
@@ -36,6 +36,9 @@ const createSupportCheck = () => {
   if (!isColor('😀') || isColor('A')) return null;
   return (char) => isColor(char) && context.measureText(char).width < width * 1.5;
 };
+
+export const unicodeOf = (char) =>
+  [...char].map((part) => `U+${part.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`).join(' ');
 
 export const useEmojis = () => {
   const query = useState('query', () => '');

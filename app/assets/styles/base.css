@@ -4,6 +4,14 @@
     scroll-padding-top: 11rem;
 }
 
+:root[data-theme='light'] {
+    color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+}
+
 body {
     @apply bg-page text-ink;
 }

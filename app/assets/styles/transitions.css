@@ -7,8 +7,7 @@
 }
 
 /* Copying again swaps the emoji right away */
-.copied-enter-active + .copied-leave-active,
-.copied-leave-active:has(+ .copied-enter-active) {
+.copied-leave-active:not(:only-child) {
     display: none;
 }
 

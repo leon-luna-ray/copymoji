@@ -1,5 +1,6 @@
 import { addTemplate, defineNuxtModule } from 'nuxt/kit';
 import data from 'emojibase-data/en/data.json' with { type: 'json' };
+import shortcodes from 'emojibase-data/en/shortcodes/iamcal.json' with { type: 'json' };
 
 const categories = [
   { id: 'smileys', label: 'Smileys', group: 0 },
@@ -15,7 +16,7 @@ const categories = [
 
 const toneOf = ({ tone }) => (Array.isArray(tone) ? (tone.every((t) => t === tone[0]) ? tone[0] : 0) : tone);
 
-const slim = ({ emoji, label, tags = [], version, skins = [] }) => {
+const slim = ({ emoji, hexcode, label, tags = [], version, skins = [] }) => {
   const tones = [];
   skins.forEach((skin) => {
     const tone = toneOf(skin);
@@ -26,6 +27,7 @@ const slim = ({ emoji, label, tags = [], version, skins = [] }) => {
     name: label,
     tags,
     version,
+    codes: [shortcodes[hexcode] ?? []].flat(),
     ...(tones.length === 5 && { tones, tonesVersion: Math.max(...skins.map((skin) => skin.version)) }),
   };
 };

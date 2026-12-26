@@ -1,27 +1,41 @@
 <template>
-  <section :id="category.id" :data-category="category.id" class="emoji-section">
-    <h2 :id="`${category.id}-title`" class="font-young text-[1.5rem] lg:text-[1.75rem] mb-[0.5rem]">{{ category.label }}</h2>
+  <section :id="category.id" ref="section" :data-category="category.id" class="emoji-section">
+    <h2 :id="`${category.id}-title`" class="flex items-center min-h-[2.75rem] px-[0.375rem] font-young text-[1.5rem] lg:text-[1.75rem]">
+      <template v-if="searching">{{ category.label }}</template>
+      <button v-else type="button" class="section-toggle" :aria-expanded="isOpen" :aria-controls="`${category.id}-list`" @click="toggle(category.id, section)">
+        {{ category.label }}
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="section-chevron">
+          <path d="m4 7 6 6 6-6" />
+        </svg>
+      </button>
+    </h2>
     <div
-      ref="grid"
-      role="toolbar"
-      :aria-labelledby="`${category.id}-title`"
-      class="emoji-grid"
-      @click="onClick"
-      @pointerover="onPointerOver"
-      @pointerleave="hide"
-      @focusin="onFocus"
-      @focusout="hide"
-      @keydown="onKeydown"
+      :id="`${category.id}-list`"
+      class="section-body"
+      :class="{ 'is-closed': !isOpen, 'is-animated': animating }"
     >
-      <button
-        v-for="(emoji, index) in category.emojis"
-        :key="emoji.char"
-        type="button"
-        class="emoji emoji-btn"
-        :data-index="index"
-        :tabindex="index === current ? 0 : -1"
-        :aria-label="emoji.name"
-      >{{ charOf(emoji) }}</button>
+      <div
+        ref="grid"
+        role="toolbar"
+        :aria-labelledby="`${category.id}-title`"
+        class="emoji-grid"
+        @click="onClick"
+        @pointerover="onPointerOver"
+        @pointerleave="hide"
+        @focusin="onFocus"
+        @focusout="hide"
+        @keydown="onKeydown"
+      >
+        <button
+          v-for="(emoji, index) in category.emojis"
+          :key="emoji.char"
+          type="button"
+          class="emoji emoji-btn"
+          :data-index="index"
+          :tabindex="index === current ? 0 : -1"
+          :aria-label="emoji.name"
+        >{{ charOf(emoji) }}</button>
+      </div>
     </div>
   </section>
 </template>
@@ -29,11 +43,15 @@
 <script setup>
 const { category } = defineProps({ category: { type: Object, required: true } });
 
-const { charOf } = useEmojis();
+const { charOf, query } = useEmojis();
+const { openId, animating, toggle } = useOpenCategory();
 const { copy } = useCopy();
 const { show, hide } = useHover();
+const section = useTemplateRef('section');
 const grid = useTemplateRef('grid');
 const current = ref(0);
+const searching = computed(() => Boolean(query.value.trim()));
+const isOpen = computed(() => searching.value || openId.value === category.id);
 
 watch(() => category.emojis.length, () => {
   current.value = 0;

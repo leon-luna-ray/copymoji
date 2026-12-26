@@ -21,10 +21,14 @@
 <script setup>
 const { results, total, checkSupport } = useEmojis();
 const { restoreTone } = useSkinTone();
+const { restoreOpen } = useOpenCategory();
+const { restoreTheme } = useTheme();
 const { announcement } = useCopy();
 
 onMounted(() => {
+  restoreTheme();
   restoreTone();
+  restoreOpen(results.value.map(({ id }) => id));
   checkSupport();
 });
 </script>

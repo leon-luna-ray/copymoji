@@ -2,11 +2,11 @@
     --font-young: 'Young Serif', serif;
     --font-emoji: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
 
-    --color-page: light-dark(#ffffff, #10191c);
-    --color-ink: light-dark(#10252b, #f5f8f8);
-    --color-muted: light-dark(#4f6267, #adbcbf);
-    --color-field: light-dark(#edf2f2, #1e2b2f);
-    --color-tones: light-dark(#ffffff, #c5d6d8);
+    --color-page: light-dark(#fbfaf5, #181716);
+    --color-ink: light-dark(#10252b, #f7f4ee);
+    --color-muted: light-dark(#575a55, #b9b4aa);
+    --color-field: light-dark(#efeee6, #282623);
+    --color-tones: light-dark(#fbfaf5, #d5d0c6);
     --color-hover: light-dark(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.22));
 
     --color-smileys: light-dark(#ffd84d, #5e4a00);
@@ -15,7 +15,7 @@
     --color-food: light-dark(#ff9c9c, #6f2433);
     --color-travel: light-dark(#82cbea, #17506a);
     --color-activities: light-dark(#cbe36a, #45520f);
-    --color-objects: light-dark(#cdd9db, #38494e);
+    --color-objects: light-dark(#cdd9db, #46433e);
     --color-symbols: light-dark(#ffb9cb, #7a2a45);
     --color-flags: light-dark(#7ad6cd, #0f5550);
 }
